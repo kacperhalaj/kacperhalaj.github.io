@@ -7,6 +7,7 @@
     --text-primary: #222;
     --bg-header: #ffffff;
     --active-color: #D2AA53;
+    --sticky-call-height: 56px;
 }
 
 /* --- HEADERY --- */
@@ -397,7 +398,7 @@ main {
     color: #6c757d;
 }
 
-/* 
+/*
    RESPONSYWNOŚĆ (MEDIA QUERIES)
 */
 
@@ -565,6 +566,145 @@ main {
     background-color: transparent;
     color: white;
     transform: translateY(-3px);
+}
+
+/* Układ przycisków w banerze (Zadzwoń + Zobacz ofertę) */
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Główny przycisk: telefon (wypełniony, ciemny tekst dla czytelności) */
+.btn-hero-call {
+    color: #222;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-hero-call:hover,
+.btn-hero-call:focus-visible {
+    background-color: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.9);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Drugorzędny przycisk: oferta (tylko obramowanie) */
+.btn-hero-secondary {
+    background-color: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-color: rgba(255, 255, 255, 0.9);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.btn-hero-secondary:hover,
+.btn-hero-secondary:focus-visible {
+    background-color: var(--active-color);
+    border-color: var(--active-color);
+    color: #222;
+    text-shadow: none;
+}
+
+/* Efekt dotyku na telefonach (brak hover) */
+.btn-hero {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-hero:active {
+    transform: scale(0.96);
+    filter: brightness(0.92);
+    transition-duration: 0.1s;
+}
+
+.btn-hero-secondary:active {
+    background-color: var(--active-color);
+    border-color: var(--active-color);
+    color: #222;
+    text-shadow: none;
+}
+
+.btn-hero-call:active {
+    background-color: rgba(255, 255, 255, 0.18);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.9);
+}
+
+.sticky-call-bar {
+    -webkit-tap-highlight-color: transparent;
+    transition: filter 0.15s;
+}
+
+.sticky-call-bar:active {
+    filter: brightness(0.88);
+}
+
+.hero-hours {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    opacity: 1;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.8);
+}
+
+/* Stały pasek "Zadzwoń" - tylko telefony (klasa d-md-none w HTML) */
+.sticky-call-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: var(--sticky-call-height);
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: var(--active-color);
+    color: #222;
+    font-weight: 700;
+    font-size: 1.15rem;
+    text-decoration: none;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.sticky-call-bar:hover,
+.sticky-call-bar:focus {
+    color: #222;
+    filter: brightness(0.95);
+}
+
+.sticky-call-bar ion-icon {
+    font-size: 1.5rem;
+}
+
+/* Miejsce na pasek, żeby nie zasłaniał stopki */
+@media (max-width: 767px) {
+    body {
+        padding-bottom: var(--sticky-call-height);
+    }
+}
+
+/* Małe telefony: przyciski jeden pod drugim, na pełną szerokość */
+@media (max-width: 500px) {
+    .hero-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .hero-buttons .btn-hero {
+        width: 100%;
+        max-width: 340px;
+        padding: 14px 20px;
+        font-size: 1rem;
+    }
 }
 
 
