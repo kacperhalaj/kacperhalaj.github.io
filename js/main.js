@@ -76,3 +76,39 @@
     });
 
 })();
+
+
+// 3. PASEK "ZADZWOŃ" (telefony): chowa się przy przewijaniu w dół, wraca przy przewijaniu w górę
+(function () {
+    const bar = document.querySelector('.sticky-call-bar');
+    if (!bar) return;
+
+    const MIN_DELTA = 8;           // ignoruje drobne drgnięcia palca
+    const ALWAYS_SHOW_TOP = 120;   // przy samej górze strony pasek jest zawsze widoczny
+    const ALWAYS_SHOW_BOTTOM = 80; // i przy samym dole (przy stopce)
+
+    let lastY = window.scrollY || 0;
+    let ticking = false;
+
+    function update() {
+        const y = Math.max(0, window.scrollY || window.pageYOffset);
+        const delta = y - lastY;
+        const nearBottom = window.innerHeight + y >= document.documentElement.scrollHeight - ALWAYS_SHOW_BOTTOM;
+
+        if (y < ALWAYS_SHOW_TOP || nearBottom || delta < -MIN_DELTA) {
+            bar.classList.remove('is-hidden');
+        } else if (delta > MIN_DELTA) {
+            bar.classList.add('is-hidden');
+        }
+
+        if (Math.abs(delta) > MIN_DELTA) lastY = y;
+        ticking = false;
+    }
+
+    window.addEventListener('scroll', function () {
+        if (!ticking) {
+            window.requestAnimationFrame(update);
+            ticking = true;
+        }
+    }, { passive: true });
+})();

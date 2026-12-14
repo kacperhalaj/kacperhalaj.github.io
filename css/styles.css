@@ -8,6 +8,11 @@
     --bg-header: #ffffff;
     --active-color: #D2AA53;
     --sticky-call-height: 40px;
+    --ink: #191c1f;
+    --ink2: #252a2e;
+    --paper: #f4f2ed;
+    --gold: #D2AA53;
+    --gold2: #e6c477;
 }
 
 /* --- HEADERY --- */
@@ -681,6 +686,22 @@ main {
     filter: brightness(0.95);
 }
 
+/* Pasek chowa się przy przewijaniu w dół i wraca przy przewijaniu w górę (js/main.js) */
+.sticky-call-bar {
+    transition: transform 0.3s ease, filter 0.15s;
+    will-change: transform;
+}
+
+.sticky-call-bar.is-hidden {
+    transform: translateY(110%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sticky-call-bar {
+        transition: none;
+    }
+}
+
 .sticky-call-bar ion-icon {
     font-size: 1.5rem;
 }
@@ -861,4 +882,3536 @@ main {
     .hero-section {
         background-attachment: fixed;
     }
+}
+
+/* Link w kafelku usługi (lista /uslugi/) */
+.service-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.service-link:hover {
+    color: var(--active-color);
+}
+
+.service-more {
+    display: inline-block;
+    margin-top: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--active-color);
+    text-decoration: none;
+}
+
+/* Menu: złota linia w kolorze strony */
+.site-header {
+    border-bottom: 1px solid var(--active-color);
+}
+
+/* =========================================================
+   STOPKA PODSTRON (/uslugi/*)
+   ========================================================= */
+
+/* ---------- Stopka ---------- */
+/* .cz-footer {
+    background: #111416;
+    color: #fff;
+    padding: 40px 24px 20px;
+}
+
+.cz-footer-main,
+.cz-footer-bottom {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.cz-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #fff;
+}
+
+.cz-footer-brand img {
+    width: 49px;
+    height: 49px;
+    object-fit: contain;
+    filter: grayscale(1);
+    opacity: .8;
+}
+
+.cz-footer-brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    letter-spacing: .08em;
+}
+
+.cz-footer-brand b {
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.cz-footer-brand small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-top: 5px;
+    color: #d2aa53;
+}
+
+.cz-footer-main>p {
+    font-size: 12px;
+    color: #969b98;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.cz-footer-tel {
+    font-size: 20px;
+    font-weight: 800;
+    color: #e6c477;
+    text-decoration: none;
+}
+
+.cz-footer-tel:hover {
+    color: #fff;
+}
+
+.cz-footer-keywords {
+    max-width: 1180px;
+    margin: 26px auto 0;
+    font-size: 12px;
+    color: #777e7a;
+    line-height: 1.7;
+}
+
+.cz-footer-bottom {
+    border-top: 1px solid #303537;
+    margin-top: 22px;
+    padding-top: 16px;
+    font-size: 11px;
+    color: #777e7a;
+}
+
+.cz-footer-bottom a {
+    color: #777e7a;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.cz-footer-bottom a:hover {
+    color: #fff;
+}
+
+.cz-footer-bottom strong {
+    font-weight: 600;
+    color: #969b98;
+} */
+
+
+/* ---------- Stopka – wersja jasna (zastępuje blok "Stopka" w styles.css) ---------- */
+.cz-footer {
+    background: #fff;
+    color: #191c1f;
+    padding: 40px 24px 20px;
+    border-top: 1px solid #d8d5ce;
+}
+
+.cz-footer-main,
+.cz-footer-bottom {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.cz-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+    color: #191c1f;
+}
+
+.cz-footer-brand img {
+    width: 49px;
+    height: 49px;
+    object-fit: contain;
+}
+
+.cz-footer-brand span {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    letter-spacing: .08em;
+}
+
+.cz-footer-brand b {
+    font-size: 12px;
+    font-weight: 800;
+    color: #191c1f;
+}
+
+.cz-footer-brand small {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-top: 5px;
+    color: #a8751d;
+}
+
+.cz-footer-main>p {
+    font-size: 12px;
+    color: #5f625e;
+    line-height: 1.7;
+    margin: 0;
+}
+
+.cz-footer-tel {
+    font-size: 20px;
+    font-weight: 800;
+    color: #a8751d;
+    text-decoration: none;
+}
+
+.cz-footer-tel:hover {
+    color: #191c1f;
+}
+
+.cz-footer-keywords {
+    max-width: 1180px;
+    margin: 26px auto 0;
+    font-size: 12px;
+    color: #6b706c;
+    line-height: 1.7;
+}
+
+.cz-footer-bottom {
+    border-top: 1px solid #e3e0d9;
+    margin-top: 22px;
+    padding-top: 16px;
+    font-size: 11px;
+    color: #6b706c;
+}
+
+.cz-footer-bottom a {
+    color: #6b706c;
+    text-decoration: none;
+    font-size: 15px;
+}
+
+.cz-footer-bottom a:hover {
+    color: #a8751d;
+}
+
+.cz-footer-bottom strong {
+    font-weight: 600;
+    color: #191c1f;
+}
+
+@media (max-width: 767px) {
+    .cz-footer {
+        padding: 34px 20px 80px;
+    }
+
+    .cz-footer-main,
+    .cz-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+
+
+@media (max-width: 767px) {
+    .cz-footer {
+        padding: 34px 20px 80px;
+    }
+
+    .cz-footer-main,
+    .cz-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}
+
+
+/* =========================================================
+   PODSTRONA: czyszczenie i udrażnianie (prefiks cz-)
+   ========================================================= */
+
+.cz-page {
+    --ink: #191c1f;
+    --ink2: #252a2e;
+    --paper: #f4f2ed;
+    --gold: #D2AA53;
+    --gold2: #e6c477;
+    --goldtxt: #a8751d;
+    --line: #d8d5ce;
+    --max: 1180px;
+    color: var(--ink);
+    line-height: 1.65;
+}
+
+.cz-page h1,
+.cz-page h2,
+.cz-page h3 {
+    margin-top: 0;
+    text-transform: none;
+}
+
+.cz-page p {
+    margin-top: 0;
+}
+
+.cz-wrap {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.cz-pad {
+    padding: 100px 0;
+    background: #fff;
+}
+
+.cz-paper {
+    background: var(--paper);
+}
+
+.cz-dark {
+    background: var(--ink2);
+    color: #fff;
+}
+
+/* ---------- Hero ---------- */
+.cz-hero {
+    background: var(--ink);
+    color: #fff;
+    position: relative;
+    overflow: hidden;
+}
+
+.cz-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(115deg, transparent 55%, rgba(255, 255, 255, .035) 55.1%, transparent 55.3%),
+        radial-gradient(circle at 75% 35%, rgba(210, 170, 83, .14), transparent 30%);
+}
+
+.cz-hero-grid {
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 65px;
+    align-items: center;
+    padding-top: 55px;
+    padding-bottom: 75px;
+    position: relative;
+    z-index: 1;
+}
+
+.cz-back-link {
+    display: inline-block;
+    font-size: 12px;
+    color: #b9b8b2;
+    margin-bottom: 40px;
+    text-decoration: none;
+}
+
+.cz-back-link:hover {
+    color: var(--gold2);
+}
+
+.cz-eyebrow,
+.cz-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .19em;
+    text-transform: uppercase;
+    color: var(--goldtxt);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0;
+}
+
+.cz-eyebrow {
+    color: var(--gold2);
+}
+
+.cz-eyebrow i {
+    width: 24px;
+    height: 1px;
+    background: var(--gold);
+    display: block;
+}
+
+.cz-kicker.light {
+    color: var(--gold2);
+}
+
+.cz-title {
+    font-weight: 800;
+    font-size: clamp(40px, 5.6vw, 72px);
+    line-height: 1;
+    letter-spacing: -.055em;
+    margin: 22px 0 24px;
+    color: #fff;
+}
+
+.cz-title em,
+.cz-h2 em {
+    font-style: normal;
+    color: var(--goldtxt);
+}
+
+.cz-title em,
+.cz-h2.light em {
+    color: var(--gold2);
+}
+
+.cz-lead {
+    max-width: 540px;
+    color: #c4c5c2;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.cz-actions {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.cz-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 22px;
+    padding: 15px 22px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.cz-btn span {
+    font-size: 17px;
+}
+
+.cz-btn-gold {
+    background: var(--gold);
+    color: #171a1d;
+}
+
+.cz-btn-gold:hover {
+    background: var(--gold2);
+    color: #171a1d;
+    transform: translateY(-2px);
+}
+
+.cz-btn-dark {
+    background: var(--ink);
+    color: #fff;
+    margin-top: 8px;
+}
+
+.cz-btn-dark:hover {
+    background: #343a3e;
+    color: #fff;
+}
+
+.cz-textlink {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e5e3dd;
+    border-bottom: 1px solid #777;
+    padding-bottom: 6px;
+    text-decoration: none;
+}
+
+.cz-textlink:hover {
+    color: var(--gold2);
+}
+
+.cz-meta {
+    margin: 42px 0 0;
+    color: #8f9291;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.cz-meta b {
+    color: var(--gold);
+    padding: 0 6px;
+}
+
+.cz-hero-visual {
+    position: relative;
+    padding: 0 15px 25px 0;
+}
+
+.cz-hero-photo {
+    height: 485px;
+    overflow: hidden;
+    background: #303438;
+    position: relative;
+}
+
+.cz-hero-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, .15);
+    pointer-events: none;
+}
+
+.cz-hero-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(.8);
+}
+
+.cz-stamp {
+    position: absolute;
+    left: -32px;
+    bottom: 60px;
+    background: var(--gold);
+    color: var(--ink);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+}
+
+.cz-stamp strong {
+    font-weight: 800;
+    font-size: 26px;
+    white-space: nowrap;
+}
+
+.cz-stamp span {
+    font-size: 10px;
+    line-height: 1.35;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+/* ---------- Nagłówki sekcji ---------- */
+.cz-h2 {
+    font-weight: 800;
+    font-size: clamp(30px, 4vw, 50px);
+    line-height: 1.08;
+    letter-spacing: -.05em;
+    color: var(--ink);
+    margin: 0;
+}
+
+.cz-h2.light {
+    color: #fff;
+}
+
+.cz-kicker+.cz-h2 {
+    margin-top: 18px;
+}
+
+.cz-body {
+    color: #5f625e;
+    font-size: 15px;
+    line-height: 1.85;
+    margin-top: 20px;
+}
+
+.cz-body a {
+    color: var(--goldtxt);
+    font-weight: 700;
+}
+
+/* ---------- Intro + sygnały ---------- */
+.cz-intro-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 70px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.cz-intro-text {
+    color: #5f625e;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.cz-intro-text p:last-child {
+    margin-bottom: 0;
+}
+
+.cz-signs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+
+.cz-signs article {
+    padding: 26px 24px 30px 0;
+}
+
+.cz-signs article+article {
+    border-left: 1px solid var(--line);
+    padding-left: 24px;
+}
+
+.cz-signs span {
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--goldtxt);
+    letter-spacing: .1em;
+}
+
+.cz-signs h3 {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin: 14px 0 8px;
+}
+
+.cz-signs p {
+    font-size: 13px;
+    color: #70736e;
+    margin: 0;
+}
+
+/* ---------- Przed / po ---------- */
+.cz-split-head {
+    display: grid;
+    grid-template-columns: 1fr .7fr;
+    gap: 60px;
+    align-items: end;
+    margin: 22px 0 40px;
+}
+
+.cz-split-head>p {
+    color: #b4b6b3;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 4px;
+}
+
+.cz-split-head.dark-text>p {
+    color: #70736e;
+}
+
+.cz-dark .cz-split-head {
+    margin-top: 0;
+}
+
+.cz-ba {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.cz-ba figure {
+    margin: 0;
+    background: #303538;
+    padding: 10px;
+}
+
+.cz-ba img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    display: block;
+}
+
+.cz-ba figcaption {
+    padding: 13px 8px 5px;
+    color: #e1ded6;
+    font-size: 13px;
+}
+
+.cz-ba figcaption span {
+    display: inline-block;
+    background: #c2442f;
+    color: #fff;
+    font-weight: 800;
+    font-size: 11px;
+    letter-spacing: .12em;
+    padding: 3px 9px;
+    margin-right: 10px;
+}
+
+.cz-ba figcaption span.after {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+/* ---------- Zakres prac ---------- */
+.cz-methods {
+    border-top: 1px solid var(--line);
+}
+
+.cz-methods article {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 20px;
+    padding: 28px 8px;
+    border-bottom: 1px solid var(--line);
+    transition: .2s;
+}
+
+.cz-methods article:hover {
+    background: var(--paper);
+    padding-left: 18px;
+}
+
+.cz-methods article>span {
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--goldtxt);
+    padding-top: 5px;
+}
+
+.cz-methods h3 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.03em;
+    margin: 0 0 8px;
+}
+
+.cz-methods p {
+    font-size: 14px;
+    color: #70736e;
+    margin: 0;
+    max-width: 760px;
+    line-height: 1.75;
+}
+
+/* ---------- Częstotliwość ---------- */
+.cz-freq {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 44px;
+    border-top: 1px solid var(--line);
+}
+
+.cz-freq>div {
+    padding: 30px 28px 6px 0;
+}
+
+.cz-freq>div+div {
+    border-left: 1px solid var(--line);
+    padding-left: 28px;
+}
+
+.cz-big {
+    display: block;
+    font-weight: 800;
+    font-size: clamp(28px, 3.4vw, 42px);
+    line-height: 1.05;
+    letter-spacing: -.05em;
+    color: var(--goldtxt);
+    margin-bottom: 12px;
+}
+
+.cz-freq p {
+    font-size: 14px;
+    color: #5f625e;
+    margin: 0;
+}
+
+.cz-freq-note {
+    margin: 36px 0 0;
+    font-size: 14px;
+    color: #5f625e;
+}
+
+.cz-freq-note a {
+    color: var(--goldtxt);
+    font-weight: 700;
+}
+
+/* ---------- Jak pracujemy ---------- */
+.cz-process {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 80px;
+}
+
+.cz-process-top p:last-child {
+    color: #aeb1ae;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-top: 22px;
+    max-width: 400px;
+}
+
+.cz-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 36px;
+}
+
+.cz-steps article {
+    border-top: 1px solid #414548;
+    padding: 22px 0 28px;
+}
+
+.cz-steps span {
+    font-weight: 800;
+    font-size: 12px;
+    color: var(--gold2);
+}
+
+.cz-steps h3 {
+    font-size: 19px;
+    font-weight: 700;
+    margin: 12px 0 8px;
+    color: #fff;
+}
+
+.cz-steps p {
+    color: #aeb1ae;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* ---------- Cena ---------- */
+.cz-price {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 80px;
+    align-items: start;
+}
+
+.cz-benefits {
+    background: var(--paper);
+    padding: 34px;
+}
+
+.cz-benefits h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    letter-spacing: -.03em;
+}
+
+.cz-benefits ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cz-benefits li {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 15px;
+    color: #3d403d;
+}
+
+.cz-benefits li:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+
+.cz-benefits ion-icon {
+    color: var(--gold);
+    font-size: 22px;
+    flex: none;
+    margin-top: 2px;
+}
+
+/* ---------- Bezpieczeństwo ---------- */
+.cz-safety {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    gap: 36px;
+    max-width: 930px;
+    align-items: start;
+}
+
+.cz-mark {
+    width: 72px;
+    height: 72px;
+    border: 1px solid #c38b28;
+    color: var(--goldtxt);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 42px;
+}
+
+.cz-safety .cz-h2 {
+    font-size: clamp(28px, 3.4vw, 40px);
+    margin: 14px 0 0;
+}
+
+.cz-safety .cz-body {
+    max-width: 760px;
+    margin-bottom: 18px;
+}
+
+/* ---------- CTA ---------- */
+.cz-final {
+    background: var(--ink2);
+    color: #fff;
+    padding: 80px 0;
+}
+
+.cz-final-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.cz-final h2 {
+    font-weight: 800;
+    font-size: clamp(36px, 5vw, 58px);
+    line-height: 1.07;
+    letter-spacing: -.055em;
+    margin: 16px 0;
+    color: #fff;
+}
+
+.cz-final p {
+    color: #b7bab7;
+    font-size: 14px;
+    max-width: 460px;
+    margin: 0;
+}
+
+.cz-final .cz-kicker {
+    margin: 0;
+}
+
+.cz-final-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 290px;
+}
+
+.cz-number {
+    font-weight: 800;
+    font-size: 37px;
+    color: var(--gold2);
+    letter-spacing: -.04em;
+    text-decoration: none;
+}
+
+.cz-number span {
+    font-size: 20px;
+}
+
+.cz-number:hover {
+    color: #fff;
+}
+
+.cz-final-contact>span {
+    font-size: 12px;
+    color: #aeb1ae;
+}
+
+.cz-secondary {
+    font-size: 12px;
+    color: #fff;
+    border-bottom: 1px solid #777;
+    padding-bottom: 5px;
+    margin-top: 10px;
+    text-decoration: none;
+}
+
+.cz-secondary:hover {
+    color: var(--gold2);
+}
+
+/* ---------- Responsywność ---------- */
+@media (max-width: 991px) {
+    .cz-hero-grid {
+        gap: 35px;
+    }
+
+    .cz-hero-photo {
+        height: 410px;
+    }
+
+    .cz-process {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .cz-signs {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .cz-signs article:nth-child(3) {
+        border-left: 0;
+        padding-left: 0;
+    }
+
+    .cz-signs article:nth-child(n+3) {
+        border-top: 1px solid var(--line);
+    }
+}
+
+@media (max-width: 767px) {
+    .cz-wrap {
+        padding: 0 20px;
+    }
+
+    .cz-pad {
+        padding: 68px 0;
+    }
+
+    .cz-hero-grid {
+        grid-template-columns: 1fr;
+        padding-top: 28px;
+        padding-bottom: 50px;
+    }
+
+    .cz-back-link {
+        margin-bottom: 28px;
+    }
+
+    .cz-hero-visual {
+        padding: 0 0 24px 14px;
+    }
+
+    .cz-hero-photo {
+        height: 320px;
+    }
+
+    .cz-stamp {
+        left: -3px;
+        bottom: 50px;
+        padding: 12px 14px;
+    }
+
+    .cz-stamp strong {
+        font-size: 20px;
+    }
+
+    .cz-meta {
+        margin-top: 28px;
+        font-size: 10px;
+    }
+
+    .cz-intro-grid,
+    .cz-split-head,
+    .cz-price {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cz-split-head {
+        margin-bottom: 26px;
+    }
+
+    .cz-signs {
+        grid-template-columns: 1fr;
+        margin-top: 38px;
+    }
+
+    .cz-signs article,
+    .cz-signs article+article {
+        padding: 20px 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+    }
+
+    .cz-signs article:first-child {
+        border-top: 0;
+    }
+
+    .cz-ba {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .cz-ba img {
+        height: 260px;
+    }
+
+    .cz-methods article {
+        grid-template-columns: 38px 1fr;
+        gap: 12px;
+        padding: 22px 0;
+    }
+
+    .cz-methods article:hover {
+        padding-left: 0;
+        background: none;
+    }
+
+    .cz-methods h3 {
+        font-size: 18px;
+    }
+
+    .cz-freq {
+        grid-template-columns: 1fr;
+    }
+
+    .cz-freq>div,
+    .cz-freq>div+div {
+        padding: 22px 0;
+        border-left: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .cz-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .cz-benefits {
+        padding: 26px 22px;
+    }
+
+    .cz-safety {
+        grid-template-columns: 54px 1fr;
+        gap: 16px;
+    }
+
+    .cz-mark {
+        width: 48px;
+        height: 48px;
+        font-size: 28px;
+    }
+
+    .cz-final {
+        padding: 64px 0;
+    }
+
+    .cz-final-inner {
+        display: block;
+    }
+
+    .cz-final-contact {
+        margin-top: 32px;
+        min-width: 0;
+    }
+
+    .cz-number {
+        font-size: 32px;
+    }
+}
+
+/* ---------- Okruszki ---------- */
+.cz-crumbs {
+    font-size: .85rem;
+    color: #b9b8b2;
+    margin-bottom: 40px;
+}
+
+.cz-crumbs a {
+    color: #b9b8b2;
+    text-decoration: none;
+}
+
+.cz-crumbs a:hover {
+    color: var(--gold2);
+}
+
+.cz-crumbs span {
+    margin: 0 4px;
+}
+
+/* ---------- Zaokrąglenia i przyciski jak na pozostałych podstronach ---------- */
+.cz-hero-photo,
+.cz-hero-photo::after {
+    border-radius: 18px;
+}
+
+.cz-stamp {
+    border-radius: 14px;
+}
+
+.cz-btn {
+    border-radius: 50px;
+    padding: 13px 26px;
+}
+
+.cz-ba figure {
+    border-radius: 18px;
+}
+
+.cz-ba img {
+    border-radius: 12px;
+}
+
+.cz-ba figcaption span {
+    border-radius: 6px;
+}
+
+.cz-benefits {
+    border-radius: 18px;
+}
+
+.cz-methods article {
+    border-radius: 12px;
+}
+
+.cz-mark {
+    border-radius: 16px;
+}
+
+@media (max-width: 767px) {
+    .cz-crumbs {
+        margin-bottom: 28px;
+    }
+}
+
+/* Strzałki jako ikony (znak ↗ w Windows wyświetla się jako niebieski emoji) */
+.cz-btn ion-icon {
+    font-size: 18px;
+    flex: none;
+}
+
+.cz-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.cz-number ion-icon {
+    font-size: 26px;
+    flex: none;
+}
+
+
+/* =========================================================
+   PODSTRONY: protokoły do ubezpieczenia + okresowe kontrole kominów (prefiks pg-)
+   ========================================================= */
+
+.pg-section {
+    background: #fff;
+    padding: 72px 0;
+}
+
+/* ---------- Warianty teł (jak na stronie czyszczenia) ---------- */
+.pg-section.hero {
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+}
+
+.pg-section.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+        linear-gradient(115deg, transparent 55%, rgba(255, 255, 255, .035) 55.1%, transparent 55.3%),
+        radial-gradient(circle at 75% 35%, rgba(210, 170, 83, .14), transparent 30%);
+}
+
+.pg-section.hero .container {
+    position: relative;
+    z-index: 1;
+}
+
+.pg-section.dark {
+    background: var(--ink2);
+}
+
+.pg-section.paper {
+    background: var(--paper);
+}
+
+/* Teksty na ciemnych sekcjach */
+.pg-section.hero .page-title,
+.pg-section.dark .pg-h2,
+.pg-section.dark .pg-step h3 {
+    color: #fff;
+}
+
+.pg-section.hero p,
+.pg-section.dark p {
+    color: #b4b6b3;
+}
+
+.pg-section.hero .page-lead {
+    color: #e5e3dd !important;
+}
+
+.pg-section.hero .crumbs,
+.pg-section.hero .crumbs a {
+    color: #b9b8b2;
+}
+
+.pg-section.hero .crumbs a:hover {
+    color: var(--gold2);
+}
+
+.pg-section.hero .cta-hours {
+    color: #aeb1ae;
+}
+
+.pg-section.hero p a,
+.pg-section.dark p a {
+    color: var(--gold2);
+}
+
+.pg-section.hero .pg-media img,
+.pg-section.dark .pg-media img {
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.pg-section.dark .pg-step {
+    border-top-color: var(--gold);
+}
+
+.pg-narrow {
+    max-width: 820px;
+}
+
+/* Tekst + zdjęcie */
+.pg-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.pg-split.flip .pg-media {
+    order: -1;
+}
+
+.pg-split.plain {
+    grid-template-columns: 1fr 1.2fr;
+    align-items: start;
+}
+
+.pg-media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.15);
+    display: block;
+}
+
+.pg-media img.pos-low {
+    object-position: 50% 62%;
+}
+
+/* Nagłówki */
+.page-title {
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    color: #222;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+}
+
+.pg-h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-weight: 800;
+    color: #222;
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+}
+
+.pg-h2::after {
+    content: '';
+    display: block;
+    width: 56px;
+    height: 3px;
+    background: var(--active-color);
+    margin-top: 14px;
+    border-radius: 2px;
+}
+
+.pg-h2.center {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.pg-h2.center::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Tekst */
+.pg-section p {
+    color: #444;
+    line-height: 1.7;
+}
+
+.page-lead {
+    font-size: 1.15rem;
+    color: #333 !important;
+}
+
+.pg-section p a,
+.note a {
+    color: var(--active-color);
+    font-weight: 600;
+}
+
+.crumbs {
+    font-size: 0.85rem;
+    color: #777;
+    margin-bottom: 1.25rem;
+}
+
+.crumbs a {
+    color: #777;
+    text-decoration: none;
+}
+
+.crumbs a:hover {
+    color: var(--active-color);
+}
+
+.crumbs span {
+    margin: 0 4px;
+}
+
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-top: 1.5rem;
+}
+
+.cta-hours {
+    color: #555;
+    font-weight: 600;
+}
+
+/* Wyróżniona informacja */
+.note {
+    border-left: 4px solid var(--active-color);
+    background: #fbf5e6;
+    border-radius: 0 12px 12px 0;
+    padding: 1rem 1.25rem;
+    margin-top: 1.5rem;
+    color: #333;
+    line-height: 1.6;
+}
+
+.note strong {
+    color: #222;
+}
+
+/* Numerowane punkty (Co sprawdzamy) */
+.pg-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.pg-step {
+    border-top: 3px solid var(--active-color);
+    padding-top: 1.1rem;
+}
+
+.pg-num {
+    display: block;
+    font-size: 2.8rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--active-color);
+    margin-bottom: 0.7rem;
+}
+
+.pg-step h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 0.5rem;
+}
+
+.pg-step p {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+/* Lista z ptaszkami */
+.check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+}
+
+.check-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: #333;
+    line-height: 1.5;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #e6e6e6;
+}
+
+.check-list li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.check-list ion-icon {
+    color: var(--active-color);
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+/* Tabela czyszczenia */
+.clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.25rem;
+}
+
+.clean-table th,
+.clean-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid #ddd9d0;
+    text-align: left;
+}
+
+.clean-table th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #777;
+}
+
+.clean-table td:last-child {
+    font-weight: 700;
+    color: #222;
+    white-space: nowrap;
+}
+
+/* FAQ */
+.faq-accordion .accordion-item {
+    border-color: #e6e6e6;
+}
+
+.faq-accordion .accordion-button {
+    font-weight: 600;
+    color: #222;
+    background: #fff;
+}
+
+.faq-accordion .accordion-button:not(.collapsed) {
+    color: #222;
+    background: #fbf5e6;
+    box-shadow: none;
+}
+
+.faq-accordion .accordion-button:focus {
+    border-color: var(--active-color);
+    box-shadow: 0 0 0 0.2rem rgba(210, 170, 83, 0.25);
+}
+
+.faq-accordion .accordion-body {
+    color: #444;
+    line-height: 1.6;
+    background: #fff;
+}
+
+/* Końcowe CTA – pasek na całą szerokość */
+.pg-cta {
+    background: var(--ink2);
+    color: #fff;
+    text-align: center;
+    padding: 64px 0;
+}
+
+.pg-cta h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+}
+
+.pg-cta p {
+    color: #ccc;
+    max-width: 560px;
+    margin: 0 auto 1.5rem;
+    line-height: 1.6;
+}
+
+.pg-cta .btn-directions {
+    color: #222;
+}
+
+.cta-back {
+    display: block;
+    margin-top: 1.25rem;
+    color: #bbb;
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+.cta-back:hover {
+    color: var(--active-color);
+}
+
+/* Tablet / telefon */
+@media (max-width: 991px) {
+    .pg-section {
+        padding: 52px 0;
+    }
+
+    .pg-split,
+    .pg-split.plain {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .pg-split.flip .pg-media {
+        order: 0;
+    }
+
+    .pg-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575px) {
+    .pg-steps {
+        grid-template-columns: 1fr;
+    }
+
+    .clean-table td:last-child {
+        white-space: normal;
+    }
+}
+
+/* ---------- Dodatki: kontrole kominów ---------- */
+
+/* Lista z ptaszkami na ciemnej sekcji */
+.pg-section.dark .check-list li {
+    color: #fff;
+    border-bottom-color: #414548;
+}
+
+/* 3 kolumny zamiast 4 w pasku z numerami */
+.pg-steps.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 991px) {
+    .pg-steps.three {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Podpis autora zdjęcia */
+.pg-credit {
+    font-size: 0.78rem;
+    color: #888;
+    margin-top: 8px;
+    text-align: right;
+}
+
+.pg-credit a {
+    color: #888;
+    text-decoration: underline;
+}
+
+.pg-credit a:hover {
+    color: var(--active-color);
+}
+
+/* Pasek faktów we wstępie */
+.facts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 1.75rem 0 0;
+    padding: 0;
+}
+
+.fact {
+    border-left: 3px solid var(--active-color);
+    padding-left: 0.9rem;
+}
+
+.fact dt {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #888;
+    margin-bottom: 2px;
+}
+
+.fact dd {
+    margin: 0;
+    font-weight: 700;
+    color: #191c1f;
+    line-height: 1.35;
+}
+
+@media (max-width: 575px) {
+    .facts {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Strzałki jako ikony */
+.pg-cta .btn-directions ion-icon {
+    font-size: 1.1em;
+}
+
+/* =========================================================
+   STRONA /uslugi/opinie-do-gazowni/ (klasy z prefiksem op-)
+   ========================================================= */
+
+/* ---------- Karta „opinia” we wstępie ---------- */
+.op-doc {
+    position: relative;
+    background: #fff;
+    border: 1px solid #e6e2d8;
+    border-top: 5px solid var(--active-color);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+    padding: 2rem 2rem 2.25rem;
+    overflow: hidden;
+}
+
+.op-doc-label {
+    margin: 0 0 .35rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #a8751d !important;
+}
+
+.op-doc-title {
+    margin: 0 0 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: #191c1f;
+}
+
+.op-doc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.op-doc-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: .7rem 0;
+    border-top: 1px solid #ece8de;
+    color: #333;
+    line-height: 1.45;
+}
+
+.op-doc-list li:first-child {
+    border-top: 0;
+}
+
+.op-doc-list ion-icon {
+    color: var(--active-color);
+    font-size: 1.35rem;
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.op-stamp {
+    position: absolute;
+    right: 1.4rem;
+    bottom: 1.1rem;
+    width: 92px;
+    height: 92px;
+    border: 3px double rgba(168, 117, 29, .55);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    transform: rotate(-12deg);
+    color: rgba(168, 117, 29, .6);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.25;
+    text-transform: uppercase;
+    pointer-events: none;
+}
+
+.op-doc-list li:last-child {
+    padding-right: 90px;
+}
+
+/* ---------- Karty „kiedy potrzebna opinia” ---------- */
+.op-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.pg-split.flip .op-doc {
+    order: -1;
+}
+
+.op-card {
+    background: #fff;
+    border: 1px solid #e6e2d8;
+    border-radius: 18px;
+    padding: 1.75rem 1.75rem 1.9rem;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.op-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, .09);
+}
+
+.op-card-no {
+    display: block;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .12em;
+    color: #a8751d;
+    margin-bottom: .6rem;
+}
+
+.op-card h3 {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #191c1f;
+    margin-bottom: .5rem;
+}
+
+.op-card p {
+    margin: 0;
+    font-size: .97rem;
+}
+
+/* ---------- Tabela przegląd / opinia ---------- */
+.op-table td:last-child {
+    white-space: normal;
+}
+
+.op-table td:first-child {
+    font-weight: 700;
+    color: #191c1f;
+    width: 18%;
+}
+
+@media (max-width: 991px) {
+    .pg-split.flip .op-doc {
+        order: 0;
+    }
+
+    .op-cards {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .op-doc {
+        padding: 1.5rem 1.25rem 2rem;
+    }
+
+    .op-stamp {
+        width: 76px;
+        height: 76px;
+        font-size: .55rem;
+    }
+
+    .op-doc-list li:last-child {
+        padding-right: 70px;
+    }
+}
+
+/* ---------- CTA: ciemna karta ---------- */
+.op-cta-wrap {
+    background: #fff;
+    padding: 72px 0 80px;
+}
+
+.op-cta {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.25fr .75fr;
+    align-items: center;
+    background: #252a2e;
+    border-radius: 26px;
+    overflow: hidden;
+    box-shadow: 0 24px 50px rgba(0, 0, 0, .18);
+}
+
+.op-cta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 12% 0%, rgba(210, 170, 83, .18), transparent 45%);
+    pointer-events: none;
+}
+
+.op-cta-text,
+.op-cta-call {
+    position: relative;
+    padding: 3rem 3rem;
+}
+
+.op-cta-kicker {
+    margin: 0 0 .6rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: #e6c477;
+}
+
+.op-cta h2 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -.03em;
+    text-transform: none;
+    color: #fff;
+}
+
+.op-cta-text p:last-child {
+    margin: 0;
+    max-width: 520px;
+    color: #b7bab7;
+    line-height: 1.65;
+}
+
+.op-cta-call {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .55rem;
+    border-left: 1px solid rgba(230, 196, 119, .3);
+    height: 100%;
+    justify-content: center;
+}
+
+.op-cta-label {
+    font-size: .8rem;
+    color: #aeb1ae;
+}
+
+.op-cta-number {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    color: #e6c477;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.op-cta-number ion-icon {
+    font-size: .85em;
+}
+
+.op-cta-number:hover {
+    color: #fff;
+}
+
+.op-cta-hours {
+    font-size: .85rem;
+    color: #aeb1ae;
+}
+
+.op-cta-back {
+    margin-top: .6rem;
+    font-size: .85rem;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid #777;
+    padding-bottom: 3px;
+}
+
+.op-cta-back:hover {
+    color: #e6c477;
+}
+
+@media (max-width: 991px) {
+    .op-cta {
+        grid-template-columns: 1fr;
+    }
+
+    .op-cta-call {
+        border-left: 0;
+        border-top: 1px solid rgba(230, 196, 119, .3);
+    }
+}
+
+@media (max-width: 575px) {
+    .op-cta-wrap {
+        padding: 52px 0 60px;
+    }
+
+    .op-cta-text,
+    .op-cta-call {
+        padding: 2rem 1.5rem;
+    }
+
+    .op-cta {
+        border-radius: 20px;
+    }
+}
+
+/* ==========================================================
+   STRONA /uslugi/odbiory-kominiarskie/ (klasy z prefiksem od-)
+   ========================================================== */
+
+.od-top {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 3.5rem;
+    align-items: center;
+    margin: 1rem 0 3rem;
+}
+
+.od-top .pg-media img {
+    aspect-ratio: 5 / 4;
+}
+
+.od-top .page-title {
+    margin-top: 0;
+}
+
+.od-top .page-lead {
+    margin: 0 0 1.25rem;
+}
+
+/* Pozioma oś etapów */
+.od-route {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    position: relative;
+}
+
+.od-route::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 8px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), rgba(210, 170, 83, .25));
+}
+
+.od-route li {
+    position: relative;
+    padding-top: 36px;
+}
+
+.od-route li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid var(--gold);
+}
+
+.od-route li:last-child::before {
+    background: var(--gold);
+}
+
+.od-route-tag {
+    display: block;
+    margin-bottom: .35rem;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #a8751d;
+}
+
+.od-route h2 {
+    margin: 0 0 .4rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.25;
+    color: #191c1f;
+    text-transform: none;
+}
+
+.od-route p {
+    margin: 0;
+    color: #555;
+    line-height: 1.55;
+}
+
+/* Lista wierszy: numer | tytuł | opis */
+.od-head {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 2rem;
+}
+
+.od-head .pg-h2,
+.od-head p {
+    margin: 0;
+}
+
+.od-rows {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid #191c1f;
+}
+
+.od-rows li {
+    display: grid;
+    grid-template-columns: 56px 1fr 1.5fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid #d9d5c9;
+}
+
+.od-rows-no {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: #a8751d;
+}
+
+.od-rows h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #191c1f;
+}
+
+.od-rows p {
+    margin: 0;
+    color: #555;
+    line-height: 1.55;
+}
+
+/* "Teczka": zdjęcie po lewej, lista po prawej */
+.od-folder {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 3rem;
+    align-items: center;
+    background: var(--paper);
+    border-left: 5px solid var(--gold);
+    border-radius: 6px 22px 22px 6px;
+    padding: 2.25rem;
+}
+
+.od-folder .pg-media img {
+    aspect-ratio: 4 / 5;
+}
+
+.od-folder .pg-h2 {
+    margin-bottom: .8rem;
+}
+
+.od-folder .check-list {
+    margin-top: 1.4rem;
+}
+
+/* CTA: cienki złoty pasek */
+.od-cta {
+    background: #D2AA53;
+    padding: 34px 0;
+}
+
+.od-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+.od-cta h2 {
+    margin: 0;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    text-transform: none;
+    color: #191c1f;
+}
+
+.od-cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 32px;
+    border-radius: 999px;
+    background: #191c1f;
+    color: #fff;
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .2s, transform .2s;
+}
+
+.od-cta-btn ion-icon {
+    color: #e6c477;
+}
+
+.od-cta-btn:hover {
+    background: #000;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+@media (max-width: 991px) {
+
+    .od-top,
+    .od-head {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .od-route {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        padding-left: 34px;
+    }
+
+    .od-route::before {
+        left: 8px;
+        right: auto;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        height: auto;
+        background: linear-gradient(var(--gold), rgba(210, 170, 83, .25));
+    }
+
+    .od-route li {
+        padding-top: 0;
+    }
+
+    .od-route li::before {
+        left: -34px;
+        top: 3px;
+    }
+
+    .od-rows li {
+        grid-template-columns: 44px 1fr;
+        gap: .3rem 1rem;
+    }
+
+    .od-rows li p {
+        grid-column: 2;
+    }
+
+    .od-folder {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+
+    .od-folder .pg-media img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .od-cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575px) {
+    .od-folder {
+        padding: 1.75rem 1.4rem;
+    }
+
+    .od-cta-btn {
+        font-size: 1.2rem;
+        padding: 13px 26px;
+    }
+}
+
+/* ==========================================================
+   STRONA /uslugi/ekspertyzy-kominiarskie/ (klasy z prefiksem ek-)
+   ========================================================== */
+
+.ek-tags {
+    list-style: none;
+    margin: 0 0 1.5rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.ek-tags li {
+    padding: .35rem .85rem;
+    border: 1px solid #d9d5c9;
+    border-radius: 999px;
+    background: var(--paper);
+    font-size: .85rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Rozwijane przypadki */
+.ek-cases-wrap {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.ek-cases-wrap .pg-media {
+    margin-top: 1.75rem;
+}
+
+.ek-cases {
+    display: grid;
+    gap: .75rem;
+}
+
+.ek-cases details {
+    background: #fff;
+    border: 1px solid #e0dccf;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px 14px 14px 6px;
+    padding: 0 1.4rem;
+}
+
+.ek-cases summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #191c1f;
+}
+
+.ek-cases summary::-webkit-details-marker {
+    display: none;
+}
+
+.ek-cases summary::after {
+    content: "+";
+    margin-left: auto;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #a8751d;
+    transition: transform .2s;
+}
+
+.ek-cases details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.ek-cases summary span {
+    font-size: .95rem;
+    color: #a8751d;
+}
+
+.ek-cases details p {
+    margin: 0 0 1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+.ek-cases details p:last-child {
+    margin-bottom: 1.2rem;
+}
+
+.ek-cases .ek-warn {
+    padding: .7rem 1rem;
+    border-radius: 8px;
+    background: #fbf3df;
+    color: #5c4310;
+    font-weight: 600;
+}
+
+/* Różnice: ekspertyza / opinia / przegląd */
+.ek-diff {
+    margin: 0;
+    display: grid;
+    gap: 0;
+}
+
+.ek-diff div {
+    padding: 1.1rem 0;
+    border-bottom: 1px solid #414548;
+}
+
+.ek-diff div:first-child {
+    border-top: 1px solid #414548;
+}
+
+.ek-diff dt {
+    margin-bottom: .25rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--gold2);
+}
+
+.ek-diff dd {
+    margin: 0;
+    color: #cfd1ce;
+    line-height: 1.6;
+}
+
+.ek-diff dd a {
+    display: block;
+    margin-top: .25rem;
+    font-size: .9rem;
+    color: #fff;
+}
+
+/* Pastylki */
+.ek-pills {
+    list-style: none;
+    margin: 1.5rem auto 0;
+    padding: 0;
+    max-width: 780px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+}
+
+.ek-pills li {
+    padding: .65rem 1.25rem;
+    border: 2px solid #191c1f;
+    border-radius: 999px;
+    font-weight: 700;
+    color: #191c1f;
+}
+
+.ek-pills li:nth-child(3n+1) {
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+/* CTA: ramka z ostrym cieniem */
+.ek-cta-wrap {
+    background: #fff;
+    padding: 0 0 84px;
+}
+
+.ek-cta {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 2rem;
+    align-items: center;
+    padding: 2.5rem 2.75rem;
+    background: var(--paper);
+    border: 2px solid #191c1f;
+    border-radius: 12px;
+    box-shadow: 10px 10px 0 var(--gold);
+}
+
+.ek-cta h2 {
+    margin: 0 0 .6rem;
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    text-transform: none;
+    color: #191c1f;
+}
+
+.ek-cta p {
+    margin: 0;
+    color: #444;
+    line-height: 1.6;
+}
+
+.ek-cta-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .9rem;
+}
+
+.ek-cta .cta-back {
+    margin: 0;
+    color: #191c1f;
+    border-bottom-color: rgba(25, 28, 31, .5);
+}
+
+.ek-cta .cta-back:hover {
+    color: #a8751d;
+}
+
+@media (max-width: 991px) {
+
+    .ek-cases-wrap,
+    .ek-cta {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .ek-cta {
+        padding: 1.75rem 1.4rem;
+        box-shadow: 6px 6px 0 var(--gold);
+    }
+
+    .ek-cases details {
+        padding: 0 1rem;
+    }
+}
+
+/* ==========================================================
+   STRONA /uslugi/przeglady-kominiarskie/ (klasy z prefiksem pk-)
+   ========================================================== */
+
+.pk-top {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 3.5rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+.pk-top .page-title {
+    margin-top: 0;
+}
+
+.pk-facts {
+    grid-template-columns: 1fr;
+    margin: 0;
+}
+
+.pk-links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1.75rem;
+}
+
+.pk-link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1.75rem 4rem 1.75rem 1.75rem;
+    background: #fff;
+    border: 1px solid #e0dccf;
+    border-left: 4px solid var(--gold);
+    border-radius: 6px 16px 16px 6px;
+    text-decoration: none;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.pk-link:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .09);
+}
+
+.pk-link span {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #191c1f;
+}
+
+.pk-link small {
+    font-size: .95rem;
+    line-height: 1.5;
+    color: #555;
+}
+
+.pk-link ion-icon {
+    position: absolute;
+    right: 1.5rem;
+    top: 50%;
+    margin-top: -14px;
+    font-size: 1.75rem;
+    color: #a8751d;
+}
+
+@media (max-width: 991px) {
+
+    .pk-top,
+    .pk-links {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+/* ==========================================================
+   STRONA /uslugi/przeglady-gazowe/ (klasy z prefiksem pgz-)
+   ========================================================== */
+
+.pgz-head {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3rem;
+    align-items: end;
+    margin-bottom: 3.5rem;
+}
+
+.pgz-head .pg-h2,
+.pgz-head p {
+    margin: 0;
+}
+
+/* Schemat: rura z punktami kontroli */
+.pgz-route {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1.25rem;
+    position: relative;
+}
+
+.pgz-route::before {
+    content: "";
+    position: absolute;
+    left: 5%;
+    right: 5%;
+    top: 31px;
+    height: 6px;
+    border-radius: 3px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0 18px, rgba(210, 170, 83, .25) 18px 30px);
+    background-size: 30px 100%;
+    animation: pgz-flow 1.6s linear infinite;
+}
+
+@keyframes pgz-flow {
+    to {
+        background-position: 30px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pgz-route::before {
+        animation: none;
+    }
+}
+
+.pgz-route li {
+    position: relative;
+    text-align: center;
+}
+
+.pgz-node {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 1rem;
+    border-radius: 50%;
+    background: var(--ink2);
+    border: 3px solid var(--gold);
+    color: var(--gold2);
+    font-size: 1.8rem;
+}
+
+.pgz-route h3 {
+    margin: 0 0 .4rem;
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.pgz-route p {
+    margin: 0;
+    font-size: .92rem;
+    line-height: 1.5;
+    color: #b4b6b3;
+}
+
+.pgz-last .pgz-node {
+    background: var(--gold);
+    color: #191c1f;
+}
+
+.pgz-last h3 {
+    color: var(--gold2);
+}
+
+/* CTA: wielki numer */
+.pgz-cta {
+    background: #fff;
+    padding: 72px 0 84px;
+    text-align: center;
+}
+
+.pgz-cta-label {
+    margin: 0 0 .5rem;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #a8751d;
+}
+
+.pgz-cta-number {
+    display: inline-block;
+    font-size: clamp(2.6rem, 8vw, 5.2rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.1;
+    color: #191c1f;
+    text-decoration: none;
+    border-bottom: 6px solid var(--gold);
+    transition: color .2s;
+}
+
+.pgz-cta-number:hover {
+    color: #a8751d;
+}
+
+.pgz-cta-sub {
+    margin: 1.25rem 0 0;
+    color: #555;
+}
+
+.pgz-cta-sub a {
+    color: #191c1f;
+    font-weight: 600;
+}
+
+@media (max-width: 991px) {
+    .pgz-head {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .pgz-route {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        padding-left: 0;
+    }
+
+    .pgz-route::before {
+        left: 33px;
+        right: auto;
+        top: 34px;
+        bottom: 34px;
+        width: 6px;
+        height: auto;
+        background: repeating-linear-gradient(180deg, var(--gold) 0 18px, rgba(210, 170, 83, .25) 18px 30px);
+        background-size: 100% 30px;
+        animation-name: pgz-flow-v;
+    }
+
+    .pgz-route li {
+        display: grid;
+        grid-template-columns: 68px 1fr;
+        column-gap: 1.25rem;
+        text-align: left;
+        align-items: center;
+    }
+
+    .pgz-node {
+        grid-row: 1 / span 2;
+        margin-bottom: 0;
+    }
+
+    .pgz-route h3 {
+        align-self: end;
+        margin-bottom: .15rem;
+    }
+
+    .pgz-route p {
+        align-self: start;
+    }
+}
+
+@keyframes pgz-flow-v {
+    to {
+        background-position: 0 30px;
+    }
+}
+
+/* ==========================================================
+   STRONA /uslugi/szczelnosc-instalacji-gazowych/ (klasy z prefiksem sz-)
+   ========================================================== */
+
+.sz-split {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.sz-split .pg-h2 {
+    margin-bottom: 1.5rem;
+}
+
+.sz-more {
+    margin: 1.5rem 0 0;
+}
+
+.sz-alert {
+    padding: 2rem 2rem 1.75rem;
+    background: #fbf3df;
+    border: 2px solid #191c1f;
+    border-radius: 6px 20px 20px 6px;
+    box-shadow: 8px 8px 0 var(--gold);
+}
+
+.sz-alert h2 {
+    margin: 0 0 1rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    text-transform: none;
+    color: #191c1f;
+}
+
+.sz-alert ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    display: grid;
+    gap: .75rem;
+    color: #3d3220;
+    line-height: 1.55;
+}
+
+.sz-alert li::marker {
+    font-weight: 800;
+    color: #a8751d;
+}
+
+@media (max-width: 991px) {
+    .sz-split {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .sz-alert {
+        box-shadow: 6px 6px 0 var(--gold);
+    }
+}
+
+/* ==========================================================
+   STRONA /uslugi/czyszczenie-piecow-i-kotlow/ (klasy z prefiksem cp-)
+   ========================================================== */
+
+.cp-figure {
+    display: flex;
+    justify-content: center;
+}
+
+.cp-svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    overflow: visible;
+}
+
+.cp-flame {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: cp-flicker 1.8s ease-in-out infinite;
+}
+
+@keyframes cp-flicker {
+
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+
+    35% {
+        transform: scale(.94, 1.08);
+    }
+
+    65% {
+        transform: scale(1.04, .95);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cp-flame {
+        animation: none;
+    }
+}
+
+/* Cztery punkty ze schematu */
+.cp-parts {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 3rem;
+}
+
+.cp-parts li {
+    display: flex;
+    gap: 1.1rem;
+    align-items: flex-start;
+}
+
+.cp-no {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--gold);
+    color: #191c1f;
+    font-weight: 800;
+}
+
+.cp-parts h3 {
+    margin: 0 0 .25rem;
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: #191c1f;
+}
+
+.cp-parts p {
+    margin: 0;
+    color: #555;
+    line-height: 1.55;
+}
+
+/* CTA: dwukolorowy panel */
+.cp-cta-wrap {
+    background: #fff;
+    padding: 72px 0 84px;
+}
+
+.cp-cta {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 22px 46px rgba(0, 0, 0, .15);
+}
+
+.cp-cta-left {
+    padding: 2.75rem 3rem;
+    background: var(--gold);
+    color: #191c1f;
+}
+
+.cp-cta-left h2 {
+    margin: 0 0 .5rem;
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    text-transform: none;
+    color: #191c1f;
+}
+
+.cp-cta-left p {
+    margin: 0 0 1.25rem;
+    color: #2b2a25;
+}
+
+.cp-cta-back {
+    font-size: .85rem;
+    color: #191c1f;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(25, 28, 31, .5);
+    padding-bottom: 2px;
+}
+
+.cp-cta-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: .3rem;
+    padding: 2.75rem 3rem;
+    background: #191c1f;
+    color: #fff;
+    text-decoration: none;
+    transition: background .2s;
+}
+
+.cp-cta-right span {
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: #e6c477;
+}
+
+.cp-cta-right strong {
+    font-size: clamp(1.9rem, 3.6vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    white-space: nowrap;
+}
+
+.cp-cta-right:hover {
+    background: #000;
+    color: #fff;
+}
+
+@media (max-width: 991px) {
+    .cp-parts {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .cp-cta {
+        grid-template-columns: 1fr;
+    }
+
+    .cp-figure {
+        order: -1;
+    }
+}
+
+@media (max-width: 575px) {
+
+    .cp-cta-left,
+    .cp-cta-right {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* ==========================================================
+   STRONA GŁÓWNA: dodatkowe sekcje treści (klasy z prefiksem hp-)
+   ========================================================== */
+
+.hp-section {
+    padding: 72px 0;
+    background: #fff;
+}
+
+.hp-paper {
+    background: #f4f2ed;
+}
+
+.hp-dark {
+    background: #191c1f;
+}
+
+.hp-dark .section-heading {
+    color: #fff;
+}
+
+.hp-dark p {
+    color: #cfd1ce;
+    line-height: 1.7;
+}
+
+/* Lista usług: dwie kolumny */
+.hp-services {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 3rem;
+}
+
+.hp-services li {
+    border-bottom: 1px solid #e2dfd5;
+}
+
+.hp-services a {
+    display: block;
+    padding: 1.1rem 2rem 1.1rem 0;
+    position: relative;
+    text-decoration: none;
+    color: #191c1f;
+}
+
+.hp-services a::after {
+    content: "→";
+    position: absolute;
+    right: 0;
+    top: 1.1rem;
+    color: #a8751d;
+    font-weight: 700;
+    transition: transform .2s;
+}
+
+.hp-services a:hover::after {
+    transform: translateX(4px);
+}
+
+.hp-services .hp-nolink {
+    display: block;
+    padding: 1.1rem 2rem 1.1rem 0;
+    color: #191c1f;
+}
+
+.hp-services strong {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.hp-services span {
+    display: block;
+    margin-top: .2rem;
+    color: #555;
+    font-size: .95rem;
+    line-height: 1.5;
+}
+
+.hp-services a:hover strong {
+    color: #a8751d;
+}
+
+.hp-note {
+    max-width: 820px;
+    margin: 2rem auto 0;
+    text-align: center;
+    color: #555;
+    line-height: 1.7;
+}
+
+/* Dla kogo */
+.hp-who {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+}
+
+.hp-who>div {
+    padding-top: 1rem;
+    border-top: 3px solid #D2AA53;
+}
+
+.hp-who h3 {
+    margin: 0 0 .5rem;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #191c1f;
+}
+
+.hp-who p {
+    margin: 0;
+    color: #555;
+    line-height: 1.6;
+    font-size: .95rem;
+}
+
+/* Obszar działania */
+.hp-area {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3.5rem;
+    align-items: start;
+}
+
+.hp-area p {
+    color: #555;
+    line-height: 1.7;
+}
+
+.hp-towns {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.hp-towns li {
+    padding: .35rem .85rem;
+    border: 1px solid #d9d5c9;
+    border-radius: 999px;
+    background: #f4f2ed;
+    font-size: .9rem;
+    font-weight: 600;
+    color: #333;
+}
+
+/* O firmie */
+.hp-about {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.hp-points {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .9rem;
+}
+
+.hp-points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: #e8e8e6;
+    line-height: 1.5;
+}
+
+.hp-points ion-icon {
+    color: #D2AA53;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+    .hp-section {
+        padding: 52px 0;
+    }
+
+    .hp-services,
+    .hp-area,
+    .hp-about {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .hp-area,
+    .hp-about {
+        gap: 1.75rem;
+    }
+
+    .hp-who {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 575px) {
+    .hp-who {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== STRONA GŁÓWNA: karta kontaktowa (kt-) ===== */
+.kt-section {
+    background: #191c1f;
+    padding: 4rem 0;
+}
+
+.kt-card {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    background: #252a2e;
+    border: 1px solid rgba(210, 170, 83, .35);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .35);
+}
+
+.kt-main {
+    padding: 2.6rem 2.6rem 2.4rem;
+    color: #f4f2ed;
+}
+
+.kt-side {
+    padding: 2.6rem 2.4rem;
+    background: #1f2326;
+    border-left: 1px solid rgba(255, 255, 255, .08);
+    color: #f4f2ed;
+}
+
+.kt-status {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0 0 1.2rem;
+    padding: .4rem .9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    font-size: .88rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+}
+
+.kt-status i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #8a8f94;
+    flex: none;
+}
+
+.kt-status[data-state="open"] i {
+    background: #4cd07d;
+    box-shadow: 0 0 0 0 rgba(76, 208, 125, .6);
+    animation: ktPulse 2s infinite;
+}
+
+.kt-status[data-state="closed"] i {
+    background: #e6c477;
+}
+
+@keyframes ktPulse {
+    70% {
+        box-shadow: 0 0 0 9px rgba(76, 208, 125, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 0 0 rgba(76, 208, 125, 0);
+    }
+}
+
+.kt-title {
+    font-size: clamp(1.7rem, 3.2vw, 2.4rem);
+    font-weight: 800;
+    color: #fff;
+    margin: 0 0 1.4rem;
+    line-height: 1.15;
+}
+
+.kt-phone {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 1.4rem;
+    background: #D2AA53;
+    color: #191c1f;
+    border-radius: 14px;
+    text-decoration: none;
+    font-size: clamp(1.7rem, 4vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: .02em;
+    line-height: 1;
+    transition: transform .2s, background .2s;
+}
+
+.kt-phone:hover {
+    background: #e6c477;
+    color: #191c1f;
+    transform: translateY(-2px);
+}
+
+.kt-phone ion-icon {
+    font-size: 2.2rem;
+    flex: none;
+}
+
+.kt-phone small {
+    display: block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+    opacity: .75;
+}
+
+.kt-addr {
+    display: flex;
+    align-items: flex-start;
+    gap: .6rem;
+    margin: 1.4rem 0 1.3rem;
+    color: #d8d6d0;
+}
+
+.kt-addr ion-icon {
+    font-size: 1.35rem;
+    color: #D2AA53;
+    flex: none;
+    margin-top: .1rem;
+}
+
+.kt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+}
+
+.kt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    padding: .75rem 1.3rem;
+    border-radius: 999px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: .95rem;
+    transition: background .2s, color .2s, border-color .2s;
+}
+
+.kt-btn-gold {
+    background: #fff;
+    color: #191c1f;
+}
+
+.kt-btn-gold:hover {
+    background: #e6c477;
+    color: #191c1f;
+}
+
+.kt-btn-line {
+    border: 1px solid rgba(255, 255, 255, .35);
+    color: #fff;
+}
+
+.kt-btn-line:hover {
+    border-color: #D2AA53;
+    color: #e6c477;
+}
+
+.kt-h3 {
+    font-size: .8rem;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #D2AA53;
+    margin: 0 0 1rem;
+    font-weight: 700;
+}
+
+.kt-h3-2 {
+    margin-top: 2rem;
+}
+
+.kt-hours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.kt-hours li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: .5rem .8rem;
+    border-radius: 8px;
+    color: #cfcdc7;
+    font-size: .97rem;
+}
+
+.kt-hours li b {
+    font-weight: 600;
+    color: #f4f2ed;
+}
+
+.kt-hours li+li {
+    border-top: 1px solid rgba(255, 255, 255, .06);
+}
+
+.kt-hours .kt-closed {
+    color: #8a8f94;
+}
+
+.kt-hours li.kt-today {
+    background: rgba(210, 170, 83, .16);
+    border-top-color: transparent;
+    color: #fff;
+    font-weight: 700;
+}
+
+.kt-hours li.kt-today+li {
+    border-top-color: transparent;
+}
+
+.kt-towns {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.kt-towns li {
+    padding: .35rem .85rem;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 999px;
+    font-size: .88rem;
+    color: #f4f2ed;
+}
+
+.kt-towns .kt-more {
+    border-style: dashed;
+    color: #D2AA53;
+    border-color: rgba(210, 170, 83, .5);
+}
+
+@media (max-width: 860px) {
+    .kt-section {
+        padding: 2.5rem 0;
+    }
+
+    .kt-card {
+        grid-template-columns: 1fr;
+    }
+
+    .kt-side {
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, .08);
+    }
+
+    .kt-main,
+    .kt-side {
+        padding: 1.8rem 1.4rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .kt-status[data-state="open"] i {
+        animation: none;
+    }
+
+    .kt-phone {
+        transition: none;
+    }
+}
+
+/* ===== Przeglądy gazowe: szeroka ilustracja po prawej, bez przycinania ===== */
+.pgz-wide .pg-media {
+    margin: 0;
+}
+
+.pgz-wide .pg-media img {
+    aspect-ratio: 4691 / 2000;
+    height: auto;
+    object-fit: contain;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+.pgz-wide .pg-credit {
+    text-align: right;
 }
